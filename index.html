@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Unlock ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+}
+
+.time {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.text {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+/* DOT PASSWORD */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid white;
+  border-radius: 50%;
+  margin: 0 6px;
+}
+
+.dot.active {
+  background: white;
+}
+
+/* KEYPAD */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:active {
+  background: white;
+  color: black;
+}
+
+/* DELETE */
+.delete {
+  margin-top: 15px;
+  color: gray;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="time" id="jam"></div>
+  <div class="text">Masukkan Kode</div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="keypad">
+    <div class="btn" onclick="inputKode('1')">1</div>
+    <div class="btn" onclick="inputKode('2')">2</div>
+    <div class="btn" onclick="inputKode('3')">3</div>
+    <div class="btn" onclick="inputKode('4')">4</div>
+    <div class="btn" onclick="inputKode('5')">5</div>
+    <div class="btn" onclick="inputKode('6')">6</div>
+    <div class="btn" onclick="inputKode('7')">7</div>
+    <div class="btn" onclick="inputKode('8')">8</div>
+    <div class="btn" onclick="inputKode('9')">9</div>
+    <div></div>
+    <div class="btn" onclick="inputKode('0')">0</div>
+    <div></div>
+  </div>
+
+  <div class="delete" onclick="hapusKode()">Hapus</div>
+</div>
+
+<script>
+const kodeBenar = "110723";
+let input = "";
+
+/* DOTS */
+function renderDots() {
+  const dotsContainer = document.getElementById("dots");
+  dotsContainer.innerHTML = "";
+  for (let i = 0; i < 6; i++) {
+    const dot = document.createElement("div");
+    dot.classList.add("dot");
+    if (i < input.length) dot.classList.add("active");
+    dotsContainer.appendChild(dot);
+  }
+}
+
+/* INPUT */
+function inputKode(angka) {
+  if (input.length < 6) {
+    input += angka;
+    renderDots();
+  }
+
+  if (input.length === 6) {
+    setTimeout(cekKode, 300);
+  }
+}
+
+/* DELETE */
+function hapusKode() {
+  input = input.slice(0, -1);
+  renderDots();
+}
+
+/* CHECK */
+function cekKode() {
+  if (input === kodeBenar) {
+    window.location.href = "story.html";
+  } else {
+    alert("Kode salah 😢");
+    input = "";
+    renderDots();
+  }
+}
+
+/* JAM */
+function updateJam() {
+  const now = new Date();
+  let jam = now.getHours().toString().padStart(2, '0');
+  let menit = now.getMinutes().toString().padStart(2, '0');
+  document.getElementById("jam").innerText = jam + ":" + menit;
+}
+
+setInterval(updateJam, 1000);
+updateJam();
+renderDots();
+</script>
+
+</body>
+</html>
